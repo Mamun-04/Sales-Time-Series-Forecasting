@@ -5,7 +5,7 @@ This project aims to forecast product sales using historical data from Corporaci
 
 Dataset
 
-The dataset comes from a Kaggle competition: [Corporación Favorita Grocery Sales Forecasting](https://www.kaggle.com/competitions/favorita-grocery-sales-forecasting)
+The dataset comes from a Kaggle competition: [Store Sales - Time Series Forecasting](https://www.kaggle.com/competitions/store-sales-time-series-forecasting)
 
 Files used:
 - `train.csv`: historical unit sales per store and product family
@@ -38,7 +38,10 @@ Features created:
 
 Model used: `XGBoostRegressor`
 
-- Log-transformed the target (`unit_sales`) to reduce skew
+- Log-transformed the target (`sales`) to reduce skew
 - Split the data using a time-based cutoff (`2017-07-01`) for validation
 - Evaluated performance using **Mean Squared Error (MSE)** on both log scale and original scale
 
+
+
+Validation scores are one day ahead: the lag features use the previous day's actual sales. `train.csv` is not included in this repo; download it from Kaggle.
